@@ -1,58 +1,55 @@
 %%%
-title = "AAuth Events"
+title = "AAuth Events 1.0 – draft 00"
 abbrev = "AAuth-Events"
-ipr = "trust200902"
-area = "Security"
-workgroup = "TBD"
+ipr = "none"
+workgroup = "OpenID AAuth"
+date = 2026-12-06T00:00:00Z
 keyword = ["agent", "events", "webhooks", "async", "subscribe", "http", "identity"]
 category = "standard"
 
 [seriesInfo]
 status = "standard"
 name = "Internet-Draft"
-value = "draft-hardt-aauth-events-latest"
-stream = "IETF"
+value = "aauth-events-1_0"
 
 [[author]]
 initials = "D."
 surname = "Hardt"
 fullname = "Dick Hardt"
+role = "editor"
 organization = "Hellō"
   [author.address]
   email = "dick.hardt@gmail.com"
 
 %%%
 
-<reference anchor="I-D.hardt-oauth-aauth-protocol" target="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">
+<reference anchor="AAuth.Protocol" target="https://openid.net/specs/aauth-protocol-1_0.html">
   <front>
-    <title>AAuth Protocol</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Protocol 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-httpbis-signature-key" target="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">
+<reference anchor="OpenID.SignatureKeys" target="https://openid.net/specs/openid-signature-keys-1_0.html">
   <front>
-    <title>HTTP Signature Keys</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>OpenID Signature Keys 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
     <author initials="T." surname="Meunier" fullname="Thibault Meunier">
       <organization>Cloudflare</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-r3" target="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">
+<reference anchor="AAuth.R3" target="https://openid.net/specs/aauth-r3-1_0.html">
   <front>
-    <title>AAuth Rich Resource Requests (R3)</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Rich Resource Requests (R3) 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
@@ -79,13 +76,15 @@ organization = "Hellō"
 
 .# Abstract
 
-This document defines AAuth Events — an event subscription and delivery mechanism for agents operating under the AAuth Protocol ([@!I-D.hardt-oauth-aauth-protocol]). It specifies the subscribe token that agents use to register callbacks with resources, the event token that resources deliver when events fire, and the delivery path through the Agent Provider (AP). AAuth Events enables agents to receive asynchronous notifications without requiring a public endpoint, using the cryptographic identity established by the AAuth Protocol.
+This document defines AAuth Events — an event subscription and delivery mechanism for agents operating under the AAuth Protocol ([@!AAuth.Protocol]). It specifies the subscribe token that agents use to register callbacks with resources, the event token that resources deliver when events fire, and the delivery path through the Agent Provider (AP). AAuth Events enables agents to receive asynchronous notifications without requiring a public endpoint, using the cryptographic identity established by the AAuth Protocol.
 
 .# Discussion Venues
 
-*Note: This section is to be removed before publishing as an RFC.*
+[[ To be removed from the final specification ]]
 
-This document is part of the AAuth specification family. Source for this draft and an issue tracker can be found at https://github.com/dickhardt/AAuth.
+Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (https://lists.openid.net/mailman/listinfo/openid-specs-aauth).
+
+Source for this draft and an issue tracker can be found at https://github.com/openid/aauth-events.
 
 {mainmatter}
 
@@ -122,25 +121,25 @@ The AP inbox and AAuth identity together form a decentralized event network: no 
 - **Decentralized**: No central broker and no out-of-band registration. Resources discover AP event endpoints via well-known metadata, and APs can be self-hosted or outsourced interchangeably.
 - **Agent identity at subscription time**: The resource knows cryptographically which agent subscribed, via the `sub` claim in the subscribe token.
 - **Protected and public subscriptions**: Public event channels require only a subscribe token. Protected channels use a pre-authorized subscription URL issued by the resource during a prior authenticated interaction.
-- **Event discovery via AsyncAPI**: Resources describe their event channels using AsyncAPI ([@AsyncAPI]) as an AAuth R3 vocabulary ([@!I-D.hardt-aauth-r3]).
+- **Event discovery via AsyncAPI**: Resources describe their event channels using AsyncAPI ([@AsyncAPI]) as an AAuth R3 vocabulary ([@!AAuth.R3]).
 
 ## Relationship to Existing Standards
 
-AAuth Events builds on the AAuth Protocol ([@!I-D.hardt-oauth-aauth-protocol]) and HTTP Signature Keys ([@!I-D.hardt-httpbis-signature-key]). It provides the transport and subscription mechanisms that AsyncAPI ([@AsyncAPI]) describes: resources use AsyncAPI to document their event channels and payload schemas, while AAuth Events defines how agents subscribe and how events are delivered.
+AAuth Events builds on the AAuth Protocol ([@!AAuth.Protocol]) and OpenID Signature Keys ([@!OpenID.SignatureKeys]). It provides the transport and subscription mechanisms that AsyncAPI ([@AsyncAPI]) describes: resources use AsyncAPI to document their event channels and payload schemas, while AAuth Events defines how agents subscribe and how events are delivered.
 
 # Conventions and Definitions
 
-{::boilerplate bcp14-tagged}
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [@!RFC2119] [@!RFC8174] when, and only when, they appear in all capitals, as shown here.
 
 # Terminology
 
-Terms defined in [@!I-D.hardt-oauth-aauth-protocol] are used here with the same meaning. In particular: Agent, Agent Provider (AP), Agent Token, Person Token, Resource, Resource Token, Auth Token, Person Server (PS), Access Server (AS), and HTTP Sig.
+Terms defined in [@!AAuth.Protocol] are used here with the same meaning. In particular: Agent, Agent Provider (AP), Agent Token, Person Token, Resource, Resource Token, Auth Token, Person Server (PS), Access Server (AS), and HTTP Sig.
 
 This document additionally uses:
 
 - **Subscribe Token**: A JWT issued by the AP to the agent, authorizing a specific resource to deliver events to the AP on the agent's behalf. Contains the Event ID and the agent's current signing key.
 - **Event ID (eid)**: An opaque, AP-generated identifier that uniquely identifies a subscription at the AP. The agent maps the `eid` to its own context. The `eid` is the correlation key between the subscribe token, the AP's subscription record, and the event token.
-- **Event Token**: A JWT issued and signed by the resource when an event fires, addressed to the agent (`aud` = agent identifier), identified by its `jti`, and delivered to the AP's event endpoint using the `self-jwt` Signature-Key scheme ([@!I-D.hardt-httpbis-signature-key]).
+- **Event Token**: A JWT issued and signed by the resource when an event fires, addressed to the agent (`aud` = agent identifier), identified by its `jti`, and delivered to the AP's event endpoint using the `self-jwt` Signature-Key scheme ([@!OpenID.SignatureKeys]).
 - **Event Endpoint**: An endpoint published by the AP in its metadata at which resources deliver event tokens.
 - **Subscription Ticket**: An opaque, short-lived value returned by a resource in response to an authenticated interaction, pre-authorizing a subsequent subscription registration call. Used when subscription to a protected channel requires prior authenticated context.
 
@@ -187,7 +186,7 @@ Figure: AAuth Events Protocol Overview {#fig-overview}
 
 2. **Subscription registration**: The agent presents the subscribe token to the resource as the `Signature-Key` JWT on a signed HTTP request to the resource's subscription endpoint. The resource validates the subscribe token, stores the `eid` and the AP's issuer, from which it resolves the AP's `event_endpoint` at delivery time, and registers the subscription.
 
-3. **Event delivery — resource to AP**: When an event fires, the resource issues an event token (a JWT signed by the resource) and POSTs it to the AP's `event_endpoint`, presenting the event token as the `Signature-Key` JWT using the `self-jwt` scheme ([@!I-D.hardt-httpbis-signature-key]). The optional request body carries the AsyncAPI-defined payload for the event type, and the event token carries its digest.
+3. **Event delivery — resource to AP**: When an event fires, the resource issues an event token (a JWT signed by the resource) and POSTs it to the AP's `event_endpoint`, presenting the event token as the `Signature-Key` JWT using the `self-jwt` scheme ([@!OpenID.SignatureKeys]). The optional request body carries the AsyncAPI-defined payload for the event type, and the event token carries its digest.
 
 4. **Event delivery — AP to agent (non-normative)**: The AP validates the event, looks up the subscription by `eid`, and delivers the event token and any payload to the agent. This step is platform-dependent and out of scope for this specification. See (#non-normative-ap-agent) for examples.
 
@@ -203,7 +202,7 @@ The AP MUST publish an `event_endpoint` field in its metadata at `/.well-known/a
 }
 ```
 
-The AP MAY update the `event_endpoint` URL at any time. Resources resolve the AP's `event_endpoint` from the AP's metadata (using the `iss` claim in the subscribe token to locate the AP's well-known document) rather than caching it from the subscribe token. A resource verifies the document per ([@!I-D.hardt-oauth-aauth-protocol], Metadata Documents) before using its `event_endpoint`. Before fetching the AP's metadata or posting to its `event_endpoint`, a resource applies egress admission ([@!I-D.hardt-httpbis-signature-key], Scheme-Specific Risks).
+The AP MAY update the `event_endpoint` URL at any time. Resources resolve the AP's `event_endpoint` from the AP's metadata (using the `iss` claim in the subscribe token to locate the AP's well-known document) rather than caching it from the subscribe token. A resource verifies the document per ([@!AAuth.Protocol], Metadata Documents) before using its `event_endpoint`. Before fetching the AP's metadata or posting to its `event_endpoint`, a resource applies egress admission ([@!OpenID.SignatureKeys], Scheme-Specific Risks).
 
 # Subscribe Token {#subscribe-token}
 
@@ -213,19 +212,19 @@ A subscribe token is a JWT with `typ: aa-subscribe+jwt`, issued and signed by th
 
 Header:
 
-- `alg`: per ([@!I-D.hardt-oauth-aauth-protocol], Signature Algorithms)
+- `alg`: per ([@!AAuth.Protocol], Signature Algorithms)
 - `typ`: `aa-subscribe+jwt`
 - `kid`: Key identifier (AP's signing key)
 
 Required payload claims:
 
 - `iss`: Agent Provider URL. Used by the resource to locate the AP's metadata and `event_endpoint`.
-- `dwk`: `aauth-agent.json` — the well-known metadata document name for key discovery ([@!I-D.hardt-httpbis-signature-key]).
+- `dwk`: `aauth-agent.json` — the well-known metadata document name for key discovery ([@!OpenID.SignatureKeys]).
 - `sub`: Agent identifier. The AAuth agent identifier (`aauth:local@domain`) of the subscribing agent.
 - `aud`: Resource URL. The resource that is authorized to deliver events for this subscription. The resource MUST verify that its own URL matches this claim.
 - `cnf`: Confirmation claim ([@!RFC7800]) with `jwk` containing the agent's current public signing key. The resource uses this key to verify the HTTP signature on the subscription registration request.
 - `eid`: Event ID. An opaque string generated by the AP, unique to the AP. The agent maps the `eid` to its own context (see (#agent-context-mapping)). The resource includes the `eid` in every event token it issues for this subscription.
-- `jti`: Unique token identifier ([@!I-D.hardt-oauth-aauth-protocol], Common JWT Claims).
+- `jti`: Unique token identifier ([@!AAuth.Protocol], Common JWT Claims).
 - `iat`: Issued-at timestamp.
 - `exp`: Expiration timestamp. The resource MUST reject subscribe tokens with `exp` in the past. Subscribe tokens SHOULD NOT outlive the agent token the AP issued for the same key.
 
@@ -270,18 +269,18 @@ Signature-Key: sig=jwt;
 }
 ```
 
-On a subscription registration request the subscribe token is the `Signature-Key` JWT, in place of the agent token, person token, or auth token the agent presents on its other requests to the resource ([@!I-D.hardt-oauth-aauth-protocol], Keying Material). The `cnf.jwk` in the subscribe token provides the key the resource uses to verify the HTTP signature. The subscribe token is structurally analogous to the agent token — both are AP-signed JWTs carrying `cnf.jwk` — distinguished by `typ`.
+On a subscription registration request the subscribe token is the `Signature-Key` JWT, in place of the agent token, person token, or auth token the agent presents on its other requests to the resource ([@!AAuth.Protocol], Keying Material). The `cnf.jwk` in the subscribe token provides the key the resource uses to verify the HTTP signature. The subscribe token is structurally analogous to the agent token — both are AP-signed JWTs carrying `cnf.jwk` — distinguished by `typ`.
 
 ## Verification
 
 The resource MUST verify the subscribe token as follows:
 
-1. Verify the token per ([@!I-D.hardt-oauth-aauth-protocol], Common JWT Verification), with `typ` `aa-subscribe+jwt` and `dwk` `aauth-agent.json`. `exp` is judged by the verifier's own clock; `iat` is not a validity check.
+1. Verify the token per ([@!AAuth.Protocol], Common JWT Verification), with `typ` `aa-subscribe+jwt` and `dwk` `aauth-agent.json`. `exp` is judged by the verifier's own clock; `iat` is not a validity check.
 2. Verify `aud` matches the resource's own URL.
 3. Verify `cnf.jwk` matches the key used to sign the HTTP request.
 4. Verify `eid` is present and non-empty.
 
-The subscribe token is carried in the `Signature-Key` header, so a subscribe token that fails any of these steps is a signature failure, answered with `401` and `Signature-Error` ([@!I-D.hardt-oauth-aauth-protocol], Verification (Server)).
+The subscribe token is carried in the `Signature-Key` header, so a subscribe token that fails any of these steps is a signature failure, answered with `401` and `Signature-Error` ([@!AAuth.Protocol], Verification (Server)).
 
 After verification, the resource stores the subscription record with sufficient information to deliver events — at minimum `{eid, iss}` (the Event ID and the AP's issuer URL). When an event fires, the resource resolves the AP's `event_endpoint` from `{iss}/.well-known/aauth-agent.json` at delivery time, using standard HTTP caching for the well-known document.
 
@@ -352,15 +351,15 @@ When an event fires, the resource issues an event token: a JWT signed by the res
 
 Header:
 
-- `alg`: per ([@!I-D.hardt-oauth-aauth-protocol], Signature Algorithms)
+- `alg`: per ([@!AAuth.Protocol], Signature Algorithms)
 - `typ`: `aa-event+jwt`
 - `kid`: Key identifier (resource's signing key)
 
 Required payload claims:
 
 - `iss`: Resource URL.
-- `dwk`: `aauth-resource.json` — the well-known metadata document name for key discovery ([@!I-D.hardt-httpbis-signature-key]). A resource that delivers events makes signed calls, so its resource metadata carries `jwks_uri` ([@!I-D.hardt-oauth-aauth-protocol], Resource Metadata).
-- `aud`: Agent identifier (`aauth:local@domain`). The agent MUST verify this matches its own identifier. Agent identifiers are compared exactly and case-sensitively ([@!I-D.hardt-oauth-aauth-protocol], Agent Identifiers).
+- `dwk`: `aauth-resource.json` — the well-known metadata document name for key discovery ([@!OpenID.SignatureKeys]). A resource that delivers events makes signed calls, so its resource metadata carries `jwks_uri` ([@!AAuth.Protocol], Resource Metadata).
+- `aud`: Agent identifier (`aauth:local@domain`). The agent MUST verify this matches its own identifier. Agent identifiers are compared exactly and case-sensitively ([@!AAuth.Protocol], Agent Identifiers).
 - `eid`: Event ID. MUST match the `eid` from the subscribe token for this subscription. The AP uses the `eid` to look up the subscription record and route to the agent. The agent uses the `eid` to look up its local context mapping.
 - `jti`: Unique identifier for this event token. `(iss, jti)` identifies one event; it is the deduplication key at the AP and the agent. The `eid` cannot serve, since every event on a subscription carries the same `eid`.
 - `iat`: Issued-at timestamp.
@@ -370,7 +369,7 @@ Optional payload claims:
 
 - `body_s256`: The base64url-encoded SHA-256 hash, without padding, of the request body bytes the resource sends with this event token. REQUIRED when the delivery carries a body (see (#event-delivery)), and absent when it carries none. The agent receives the body from the AP and cannot verify the resource's HTTP signature, so this claim is what lets it verify the payload end to end.
 
-The event token MUST NOT contain a `cnf` claim. The event token is a self-issued JWT per the `self-jwt` Signature-Key scheme ([@!I-D.hardt-httpbis-signature-key]): the resource is both the JWT issuer and the HTTP request signer, and the key identified by `kid` in the resource's JWKS verifies both the JWT and the HTTP Message Signature.
+The event token MUST NOT contain a `cnf` claim. The event token is a self-issued JWT per the `self-jwt` Signature-Key scheme ([@!OpenID.SignatureKeys]): the resource is both the JWT issuer and the HTTP request signer, and the key identified by `kid` in the resource's JWKS verifies both the JWT and the HTTP Message Signature.
 
 The event token is the transport and security layer. It carries no event-specific data. Event-specific content is delivered as the POST body alongside the event token (see (#event-delivery)), and `body_s256` binds the token to that body.
 
@@ -393,7 +392,7 @@ Example event token payload:
 
 ## Request
 
-When an event fires for an active subscription, the resource posts to the AP's `event_endpoint`, presenting the event token as the `Signature-Key` JWT using the `self-jwt` scheme ([@!I-D.hardt-httpbis-signature-key]). The POST body is the AsyncAPI-defined payload for the event type (OPTIONAL — omitted if the event carries no payload):
+When an event fires for an active subscription, the resource posts to the AP's `event_endpoint`, presenting the event token as the `Signature-Key` JWT using the `self-jwt` scheme ([@!OpenID.SignatureKeys]). The POST body is the AsyncAPI-defined payload for the event type (OPTIONAL — omitted if the event carries no payload):
 
 ```http
 POST /events HTTP/1.1
@@ -413,11 +412,11 @@ Signature-Key: sig=self-jwt;
 }
 ```
 
-The event token in `Signature-Key` provides the resource's identity (`iss`), routing and authorization claims (`eid`, `aud`, `exp`), the event's identity (`jti`), and the digest of the body (`body_s256`). Unlike agent tokens and subscribe tokens (which use the `jwt` scheme with `cnf.jwk`), the event token uses the `self-jwt` scheme ([@!I-D.hardt-httpbis-signature-key]): the resource is both the JWT issuer and the HTTP request signer, so no `cnf.jwk` is needed. The resource has a stable JWKS discoverable from `{iss}/.well-known/{dwk}`, and the AP uses the same key (identified by `kid` in the JWT header) to verify both the JWT signature and the HTTP signature. The request body structure is defined by the resource's AsyncAPI message schema for the event type (see (#event-discovery)). The AP forwards both the event token and the payload body to the agent.
+The event token in `Signature-Key` provides the resource's identity (`iss`), routing and authorization claims (`eid`, `aud`, `exp`), the event's identity (`jti`), and the digest of the body (`body_s256`). Unlike agent tokens and subscribe tokens (which use the `jwt` scheme with `cnf.jwk`), the event token uses the `self-jwt` scheme ([@!OpenID.SignatureKeys]): the resource is both the JWT issuer and the HTTP request signer, so no `cnf.jwk` is needed. The resource has a stable JWKS discoverable from `{iss}/.well-known/{dwk}`, and the AP uses the same key (identified by `kid` in the JWT header) to verify both the JWT signature and the HTTP signature. The request body structure is defined by the resource's AsyncAPI message schema for the event type (see (#event-discovery)). The AP forwards both the event token and the payload body to the agent.
 
 A delivery carries a body when its content is one or more bytes. A zero-length delivery carries none: its event token has no `body_s256`, and its signature need not cover `content-digest` or `content-type`.
 
-The signature covers the base components of ([@!I-D.hardt-oauth-aauth-protocol], Covered Components). When the request carries a body, it MUST also cover `content-digest` and `content-type`, as a request to a revocation endpoint does: the event endpoint is defined by this document rather than by the AP's own API, and the body is what the AP forwards to the agent.
+The signature covers the base components of ([@!AAuth.Protocol], Covered Components). When the request carries a body, it MUST also cover `content-digest` and `content-type`, as a request to a revocation endpoint does: the event endpoint is defined by this document rather than by the AP's own API, and the body is what the AP forwards to the agent.
 
 The resource resolves the AP's `event_endpoint` from `{iss}/.well-known/aauth-agent.json`, where `iss` is the subscribe token's, at delivery time, using standard HTTP caching for the AP's well-known document.
 
@@ -425,7 +424,7 @@ The resource resolves the AP's `event_endpoint` from `{iss}/.well-known/aauth-ag
 
 The AP MUST validate the event delivery request as follows:
 
-1. Extract the event token JWT from the `Signature-Key` header (the `self-jwt` scheme). Verify it per ([@!I-D.hardt-oauth-aauth-protocol], Common JWT Verification), with `typ` `aa-event+jwt` and `dwk` `aauth-resource.json`. Verify `cnf` is absent, per the `self-jwt` scheme ([@!I-D.hardt-httpbis-signature-key]).
+1. Extract the event token JWT from the `Signature-Key` header (the `self-jwt` scheme). Verify it per ([@!AAuth.Protocol], Common JWT Verification), with `typ` `aa-event+jwt` and `dwk` `aauth-resource.json`. Verify `cnf` is absent, per the `self-jwt` scheme ([@!OpenID.SignatureKeys]).
 2. Verify the HTTP signature using the same key (matched by `kid`), per the `self-jwt` scheme: the JWT signing key and the HTTP signing key are the same key, discoverable from the resource's well-known document.
 3. If the request carries a body, verify `body_s256` is present and equals the SHA-256 hash of the body bytes. If it carries none, verify `body_s256` is absent. A mismatch is a token verification failure, answered `401` with `Signature-Error: error=invalid_jwt`.
 4. The AP MAY deduplicate on `(iss, jti)` and drop a delivery it has already recorded. An AP that drops a duplicate answers it as it answered the original delivery, `202` with the current `remaining_uses` when `max_uses` is set, and does not count it again.
@@ -447,11 +446,11 @@ Content-Type: application/json
 
 When `remaining_uses` is `0`, the subscription is exhausted. The resource SHOULD clean up its subscription record and MAY prompt the agent to re-subscribe on the next interaction. When `max_uses` was not set, the AP returns `202 Accepted` with no body (or an empty JSON object).
 
-The AP returns `400` for malformed requests, `401` with `Signature-Error` if the event token or the HTTP signature fails step 1, 2, 3, or 7, an expired event token included ([@!I-D.hardt-oauth-aauth-protocol], Verification (Server)), `403` if the resource does not match the subscription's authorized resource, and `404` if the `eid` is unknown, the subscription has expired, or `max_uses` has been exceeded, unless the delivery is a duplicate dropped at step 4.
+The AP returns `400` for malformed requests, `401` with `Signature-Error` if the event token or the HTTP signature fails step 1, 2, 3, or 7, an expired event token included ([@!AAuth.Protocol], Verification (Server)), `403` if the resource does not match the subscription's authorized resource, and `404` if the `eid` is unknown, the subscription has expired, or `max_uses` has been exceeded, unless the delivery is a duplicate dropped at step 4.
 
 Those last three are one condition from the resource's side: the AP has no subscription that will accept this event, and the answer is to clean up and re-subscribe. `410 Gone` would say more — that there was a subscription here and it is finished — but an AP can answer that only while it still holds a record it has no other use for, so the distinction would report its retention policy rather than any protocol state. Nothing is lost by collapsing them, because exhaustion is reported in-band: `remaining_uses: 0` in the `202` of the delivery that spent the subscription reaches the resource at the moment it can act on it. An event posted after that is a race or a resource that ignored the signal, and the `404` tells it what the earlier `202` already did.
 
-`429 Too Many Requests` is not used. It invites a retry, and none of these conditions is retryable; the base protocol's two uses of it — `slow_down` on a pending URL ([@!I-D.hardt-oauth-aauth-protocol], Polling Error Codes) and `rate_limited` at a revocation endpoint ([@!I-D.hardt-oauth-aauth-protocol], Revocation Response) — both mean come back later.
+`429 Too Many Requests` is not used. It invites a retry, and none of these conditions is retryable; the base protocol's two uses of it — `slow_down` on a pending URL ([@!AAuth.Protocol], Polling Error Codes) and `rate_limited` at a revocation endpoint ([@!AAuth.Protocol], Revocation Response) — both mean come back later.
 
 # Event Delivery: AP to Agent {#ap-to-agent}
 
@@ -463,7 +462,7 @@ See (#non-normative-ap-agent) for non-normative examples of AP-to-agent delivery
 
 Upon receiving an event token (and optional payload) from the AP, the agent MUST:
 
-1. Verify the token per ([@!I-D.hardt-oauth-aauth-protocol], Common JWT Verification), with `typ` `aa-event+jwt` and `dwk` `aauth-resource.json`. An event token whose `exp` has passed fails this step: the response window has closed, and the agent MUST NOT act on it.
+1. Verify the token per ([@!AAuth.Protocol], Common JWT Verification), with `typ` `aa-event+jwt` and `dwk` `aauth-resource.json`. An event token whose `exp` has passed fails this step: the response window has closed, and the agent MUST NOT act on it.
 2. Verify `aud` matches the agent's own identifier.
 3. If `body_s256` is present, verify the AP delivered a body and that its SHA-256 hash equals `body_s256`. If `body_s256` is absent, verify no body was delivered. The agent MUST NOT act on an event whose body does not verify.
 4. Look up `eid` in the agent's local context mapping to recover the context associated with this subscription.
@@ -473,18 +472,18 @@ Once the body verifies, the agent MAY use the payload directly. The payload stru
 
 # Event Discovery {#event-discovery}
 
-Resources describe their event capabilities using AsyncAPI ([@AsyncAPI]) as an AAuth R3 vocabulary ([@!I-D.hardt-aauth-r3]).
+Resources describe their event capabilities using AsyncAPI ([@AsyncAPI]) as an AAuth R3 vocabulary ([@!AAuth.R3]).
 
 ## R3 Vocabulary Identifier
 
-The vocabulary identifier for AAuth Events is `urn:aauth:vocabulary:asyncapi`, registered in the AAuth R3 Vocabulary Registry by R3 ([@!I-D.hardt-aauth-r3]), which also defines the operation entry format. Resources that support AAuth Events SHOULD declare this vocabulary in their AAuth resource metadata:
+The vocabulary identifier for AAuth Events is `urn:openid:aauth:vocabulary:asyncapi`, registered in the AAuth R3 Vocabulary Registry by R3 ([@!AAuth.R3]), which also defines the operation entry format. Resources that support AAuth Events SHOULD declare this vocabulary in their AAuth resource metadata:
 
 ```json
 {
   "issuer": "https://resource.example",
   "r3_vocabularies": {
-    "urn:aauth:vocabulary:openapi": "/openapi.json",
-    "urn:aauth:vocabulary:asyncapi": "/asyncapi.json"
+    "urn:openid:aauth:vocabulary:openapi": "/openapi.json",
+    "urn:openid:aauth:vocabulary:asyncapi": "/asyncapi.json"
   }
 }
 ```
@@ -599,7 +598,7 @@ The `aud` claim in the subscribe token restricts which resource may deliver even
 
 ## Event Token Forgery
 
-Event tokens are signed by the resource using the resource's own signing key. The agent verifies the event token against the resource's JWKS ([@!I-D.hardt-httpbis-signature-key]). A party without the resource's private key cannot forge a valid event token. There are no shared secrets in AAuth Events.
+Event tokens are signed by the resource using the resource's own signing key. The agent verifies the event token against the resource's JWKS ([@!OpenID.SignatureKeys]). A party without the resource's private key cannot forge a valid event token. There are no shared secrets in AAuth Events.
 
 ## Replay Prevention
 
@@ -615,7 +614,7 @@ The subscription ticket URL (see (#protected-subscriptions)) encodes authorizati
 
 - Short-lived (expiry appropriate to the expected delay between issuing and using the ticket).
 - Single-use (the resource invalidates the ticket on first successful subscription registration).
-- Bound to the signing key that established the ticket. No token the resource verified when it issued the ticket carries an agent identifier ([@!I-D.hardt-oauth-aauth-protocol], Why No Agent Identifier Reaches a Resource); what it verified is the key in `cnf`. The resource MUST record the JWK Thumbprint of that key with the ticket, and MUST verify that the thumbprint of the subscribe token's `cnf.jwk` equals it when the ticket is used. The subscribe token's `sub` names the agent to its AP for delivery; it is not what binds the ticket.
+- Bound to the signing key that established the ticket. No token the resource verified when it issued the ticket carries an agent identifier ([@!AAuth.Protocol], Why No Agent Identifier Reaches a Resource); what it verified is the key in `cnf`. The resource MUST record the JWK Thumbprint of that key with the ticket, and MUST verify that the thumbprint of the subscribe token's `cnf.jwk` equals it when the ticket is used. The subscribe token's `sub` names the agent to its AP for delivery; it is not what binds the ticket.
 
 ## AP as Delivery Intermediary
 
@@ -625,7 +624,7 @@ The AP sees every event token delivered to an agent. The AP validates the event 
 
 ## Event Endpoint Egress
 
-The AP chooses its `event_endpoint`, and anyone can operate an AP. A resource that posted to whatever URL an AP's metadata named could be induced to send signed requests to its own internal addresses. For this reason (#ap-metadata) requires egress admission ([@!I-D.hardt-httpbis-signature-key], Scheme-Specific Risks) before a resource fetches the AP's metadata or posts to its `event_endpoint`.
+The AP chooses its `event_endpoint`, and anyone can operate an AP. A resource that posted to whatever URL an AP's metadata named could be induced to send signed requests to its own internal addresses. For this reason (#ap-metadata) requires egress admission ([@!OpenID.SignatureKeys], Scheme-Specific Risks) before a resource fetches the AP's metadata or posts to its `event_endpoint`.
 
 ## Resource Enumeration
 
@@ -635,15 +634,15 @@ A resource that exposes its AsyncAPI document publicly reveals what event types 
 
 ## Agent Identifier Stability
 
-The `sub` claim in the subscribe token carries the agent's stable identifier, and `iss` names its AP. An agent that subscribes at a resource discloses both to that resource, by its own choice. This departs from the AAuth Protocol, in which no token a resource reads carries an agent identifier outside agent identity access and resource-managed access ([@!I-D.hardt-oauth-aauth-protocol], Agent Identity Access and Why No Agent Identifier Reaches a Resource). A resource that receives subscribe tokens can correlate an agent's subscription activity over time, and for a protected subscription can link the agent to the person the ticket was issued for. This is the intended property — the resource needs to know which agent subscribed and which AP to deliver to. Agents and APs should be aware that subscription registrations leave a record at the resource.
+The `sub` claim in the subscribe token carries the agent's stable identifier, and `iss` names its AP. An agent that subscribes at a resource discloses both to that resource, by its own choice. This departs from the AAuth Protocol, in which no token a resource reads carries an agent identifier outside agent identity access and resource-managed access ([@!AAuth.Protocol], Agent Identity Access and Why No Agent Identifier Reaches a Resource). A resource that receives subscribe tokens can correlate an agent's subscription activity over time, and for a protected subscription can link the agent to the person the ticket was issued for. This is the intended property — the resource needs to know which agent subscribed and which AP to deliver to. Agents and APs should be aware that subscription registrations leave a record at the resource.
 
 ## AP Visibility
 
-Delivery through the AP necessarily shows the AP which resources its agents subscribe at: each subscribe token it issues names the resource in `aud`, and each event token it receives names the resource in `iss`. This departs from the AAuth Protocol, which keeps from the AP which resources a person uses through its agents ([@!I-D.hardt-oauth-aauth-protocol], Why a PS Reports Nothing to the Agent Provider). It is inherent in the AP acting as the agent's inbox.
+Delivery through the AP necessarily shows the AP which resources its agents subscribe at: each subscribe token it issues names the resource in `aud`, and each event token it receives names the resource in `iss`. This departs from the AAuth Protocol, which keeps from the AP which resources a person uses through its agents ([@!AAuth.Protocol], Why a PS Reports Nothing to the Agent Provider). It is inherent in the AP acting as the agent's inbox.
 
 ## Event Content
 
-The event token carries no event-specific data — it is the security and routing envelope only. Event-specific content travels as the POST body (see (#event-delivery)), which is also visible to the AP during routing. Resources SHOULD NOT include sensitive personal data in the payload beyond what is necessary for the agent to evaluate relevance. Sensitive details SHOULD be fetched by the agent from the resource's data API, on a signed request presenting the token the resource requires for that data ([@!I-D.hardt-oauth-aauth-protocol], Resource Access).
+The event token carries no event-specific data — it is the security and routing envelope only. Event-specific content travels as the POST body (see (#event-delivery)), which is also visible to the AP during routing. Resources SHOULD NOT include sensitive personal data in the payload beyond what is necessary for the agent to evaluate relevance. Sensitive details SHOULD be fetched by the agent from the resource's data API, on a signed request presenting the token the resource requires for that data ([@!AAuth.Protocol], Resource Access).
 
 # IANA Considerations
 
@@ -663,6 +662,11 @@ This specification registers the following media types. Their subtypes, `aa-subs
 - Published specification: This document, (#subscribe-token)
 - Applications that use this media type: AAuth agent providers, agents, and resources
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ### application/aa-event+jwt
 
@@ -676,6 +680,11 @@ This specification registers the following media types. Their subtypes, `aa-subs
 - Published specification: This document, (#event-token)
 - Applications that use this media type: AAuth resources, agent providers, and agents
 - Fragment identifier considerations: N/A
+- Person & email address to contact for further information: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
+- Intended usage: COMMON
+- Restrictions on usage: none
+- Author: Dick Hardt
+- Change controller: OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net
 
 ## JWT Claims Registrations
 
@@ -683,41 +692,9 @@ This specification registers the following claims in the IANA "JSON Web Token Cl
 
 | Claim Name | Claim Description | Change Controller | Reference |
 |---|---|---|---|
-| `eid` | Event ID: the AP-generated identifier of a subscription, in subscribe tokens and event tokens | IETF | This document, (#subscribe-token) |
-| `max_uses` | The number of event tokens the AP accepts for a subscription, in a subscribe token | IETF | This document, (#subscribe-token) |
-| `body_s256` | SHA-256 hash of the request body delivered with an event token | IETF | This document, (#event-token) |
-
-# Implementation Status
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-Known implementations are listed at <https://github.com/openid/aauth/blob/main/resources.md#implementations>.
-
-# Document History
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-- draft-hardt-aauth-events-01
-  - The AP checks the event token `aud` before it counts a use against `max_uses`, so a delivery it refuses does not spend the subscription. Issue #266.
-  - The AP deduplicates only after the HTTP signature and `body_s256` verify. An AP that drops a duplicate delivery answers it as it answered the original, `202` with the current `remaining_uses` when `max_uses` is set, and does not count it again. Issue #267.
-  - A delivery carries a body when its content is one or more bytes. A zero-length delivery carries none, and its event token has no `body_s256`. Issue #268.
-  - Subscribe tokens SHOULD NOT outlive the agent token the AP issued for the same key. Issue #269.
-  - The subscribe token security scheme is required only of a resource that publishes an AsyncAPI document and offers a subscription that requires only a subscribe token. Issue #270.
-  - An operation's `security` references the scheme with a Reference Object, the AsyncAPI 3.0.0 form. The resource's operations are `send`, since AsyncAPI states `action` from the perspective of the application the document describes. Issues #271, #246.
-  - Implementation Status points to the list of known implementations in the OpenID AAuth repository. Issue #265.
-
-- draft-hardt-aauth-events-00
-  - The event token carries `body_s256`, the SHA-256 hash of the delivery body, REQUIRED when there is a body. The AP delivers the body unchanged, and the agent verifies it before acting, since it cannot verify the resource's HTTP signature. The subscribe token carries a REQUIRED `jti`. An event token whose `aud` does not name the subscribing agent is answered `401` with `Signature-Error: error=invalid_jwt`. A resource applies egress admission before fetching the AP's metadata or posting to its `event_endpoint`. Privacy Considerations state that subscribing discloses the agent identifier and AP to the resource, which departs from the protocol, and that delivery shows the AP which resources its agents subscribe at. Protected subscriptions require a person token or auth token because they bind to a person. Dropped the JWT type table: IANA has no such registry, and the media type registrations carry the `typ` values.
-  - Aligned with the published AAuth Protocol -11. The subscribe token takes the place of whichever token the agent otherwise presents to the resource. A subscribe token or event token that fails verification is answered `401` with `Signature-Error`, and an agent MUST NOT act on an event token whose `exp` has passed. Event delivery with a body covers `content-digest` and `content-type`. A resource verifies the AP's metadata document and deduplicates registrations on `(iss, eid)`. Agent identifiers are compared case-sensitively. Registered the media types and the `eid`, `max_uses`, and `body_s256` claims. Protocol citations name their sections.
-  - An exhausted subscription is answered `404`, with an unknown `eid` and an expired subscription, rather than `429 Too Many Requests`. None of the three is retryable, while `429` invites a retry — the meaning it carries in both of the base protocol's uses of it. They are answered alike because an AP can distinguish them only while it holds a record it has no other use for, which would make the status code a report of its retention policy; exhaustion reaches the resource in-band anyway, as `remaining_uses: 0` in the `202` of the delivery that spent the subscription.
-  - Consistency pass against AAuth Protocol -11. Event tokens carry `jti`, and the AP and agent deduplicate on `(iss, jti)`; deduplicating on `eid` would have dropped every event after the first on an unlimited subscription. The protected-subscription flow binds the ticket to the JWK Thumbprint of the subscribe token's `cnf.jwk`, matching Security Considerations. `iat` is not a validity check. The event payload is the POST body, not a `payload` member, and the AsyncAPI message `contentType` is `application/json`. Token `alg` rules and the common verification steps point at the protocol rather than restating it. Example JWTs use `Ed25519` and the registered `typ` values. The AsyncAPI vocabulary identifier is registered by R3, not defined here.
-  - Referenced the AAuth Protocol, AAuth Bootstrap, and R3 by their datatracker document URLs, which track the latest revision.
-  - Algorithm identifiers: `Ed25519` rather than the deprecated polymorphic `EdDSA`; the `cnf.jwk` example carries the `alg` member now required of every conveyed key.
-  - Initial draft.
-
-# Acknowledgments
-
-The author would like to thank reviewers for their feedback on concepts and earlier drafts: Rohit Khare.
+| `eid` | Event ID: the AP-generated identifier of a subscription, in subscribe tokens and event tokens | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#subscribe-token) |
+| `max_uses` | The number of event tokens the AP accepts for a subscription, in a subscribe token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#subscribe-token) |
+| `body_s256` | SHA-256 hash of the request body delivered with an event token | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#event-token) |
 
 {backmatter}
 
@@ -774,7 +751,7 @@ Event-specific data travels as the POST body. The AsyncAPI message schema for th
 
 ## Why the Event Token Uses the self-jwt Scheme
 
-Agent tokens and subscribe tokens use the `jwt` Signature-Key scheme because they are delegation credentials: the AP issues the JWT, and the JWT delegates HTTP signing authority to the agent's key via `cnf.jwk`. The event token has no delegation — the resource issues the JWT and signs the HTTP request itself, with the same key. The `self-jwt` scheme ([@!I-D.hardt-httpbis-signature-key]) models exactly this: the JWT issuer and the HTTP signer are the same party, `cnf` is absent, and the key discovered from `{iss}/.well-known/{dwk}` (matched by `kid`) verifies both the JWT and the HTTP Message Signature. Using `self-jwt` lets the event token carry application claims (`eid`, `aud`, `exp`, `body_s256`) in the Signature-Key JWT without inventing an AAuth-specific extension to the `jwt` scheme.
+Agent tokens and subscribe tokens use the `jwt` Signature-Key scheme because they are delegation credentials: the AP issues the JWT, and the JWT delegates HTTP signing authority to the agent's key via `cnf.jwk`. The event token has no delegation — the resource issues the JWT and signs the HTTP request itself, with the same key. The `self-jwt` scheme ([@!OpenID.SignatureKeys]) models exactly this: the JWT issuer and the HTTP signer are the same party, `cnf` is absent, and the key discovered from `{iss}/.well-known/{dwk}` (matched by `kid`) verifies both the JWT and the HTTP Message Signature. Using `self-jwt` lets the event token carry application claims (`eid`, `aud`, `exp`, `body_s256`) in the Signature-Key JWT without inventing an AAuth-specific extension to the `jwt` scheme.
 
 ## Why `exp` in the Event Token Is the Response Window
 
@@ -831,4 +808,26 @@ If the agent acts as its own AP ([@?I-D.hardt-aauth-bootstrap]), it may expose a
 
 If the agent uses an external AP service, it maintains an outbound persistent connection (SSE, WebSocket, or a similar mechanism) to the AP's inbox service. The AP delivers event tokens and payloads over this connection as they arrive. The self-hosted agent does not need a public inbound endpoint — the outbound connection to the AP is sufficient.
 
+# Acknowledgments
 
+The author would like to thank reviewers for their feedback on concepts and earlier drafts: Rohit Khare.
+
+# Notices
+
+Copyright (c) 2026 The OpenID Foundation.
+
+The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.
+
+The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy (found at openid.net) requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. OpenID invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.
+
+# Document History
+
+[[ To be removed from the final specification ]]
+
+- -00
+  - Contributed to the OpenID Foundation AAuth Working Group as AAuth Events 1.0, from draft-hardt-aauth-events-00, with the changes in the -01 editor's copy.
+  - Citations of the other AAuth drafts and of HTTP Signature Keys point at the OpenID Foundation specifications.
+  - The BCP 14 key words paragraph is written out; it rendered as literal `{::boilerplate bcp14-tagged}` markup.
+  - Removed Implementation Status. Known implementations are listed at https://github.com/openid/aauth/blob/main/resources.md#implementations.
+  - `urn:aauth:` names are `urn:openid:aauth:` names.
+  - The OpenID Foundation AAuth Working Group is the change controller for the IANA registrations.

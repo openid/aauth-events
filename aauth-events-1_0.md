@@ -2,7 +2,7 @@
 title = "AAuth Events 1.0 – draft 00"
 abbrev = "AAuth-Events"
 ipr = "none"
-workgroup = "OpenID AAuth"
+workgroup = "AAuth"
 date = 2026-12-06T00:00:00Z
 keyword = ["agent", "events", "webhooks", "async", "subscribe", "http", "identity"]
 category = "standard"
